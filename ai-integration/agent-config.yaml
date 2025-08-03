@@ -1,0 +1,113 @@
+# External AI Agent Configuration
+# Configuration for integrating with external AI tools like Gemini and Aider
+
+external_agents:
+  gemini:
+    type: api
+    name: "Google Gemini Pro"
+    endpoint: "https://generativelanguage.googleapis.com/v1beta"
+    model: "gemini-pro"
+    auth:
+      type: api_key
+      key_env_var: "GEMINI_API_KEY"
+    rate_limits:
+      requests_per_minute: 60
+      tokens_per_minute: 32000
+      concurrent_requests: 3
+    timeout_seconds: 30
+    retry_attempts: 3
+    
+  aider:
+    type: command
+    name: "Aider Code Assistant" 
+    executable: "aider"
+    default_args:
+      - "--model"
+      - "claude-3-opus"
+      - "--no-git"         # We manage git ourselves
+      - "--yes"            # Auto-confirm changes
+      - "--no-pretty"      # Plain output for parsing
+    timeout_seconds: 300   # 5 minutes max
+    max_files_per_request: 10
+    working_directory: "."
+    
+  # Future integrations
+  openai:
+    type: api
+    name: "OpenAI GPT-4"
+    endpoint: "https://api.openai.com/v1"
+    model: "gpt-4"
+    auth:
+      type: api_key
+      key_env_var: "OPENAI_API_KEY"
+    enabled: false  # Disabled by default
+    
+  copilot:
+    type: vscode_extension
+    name: "GitHub Copilot"
+    enabled: false  # Disabled by default
+
+# Task routing rules - determines which external agent is suitable for which tasks
+integration_rules:
+  - agent: gemini
+    suitable_for:
+      - code_review
+      - documentation_generation
+      - optimization_analysis
+      - architecture_review
+      - security_analysis
+      - performance_review
+    constraints:
+      max_file_size_chars: 50000
+      max_files_per_request: 5
+      supported_languages: ["java", "javascript", "python", "markdown"]
+    
+  - agent: aider
+    suitable_for:
+      - refactoring
+      - code_generation
+      - file_restructuring
+      - migration_tasks
+      - automated_fixes
+      - pattern_implementation
+    constraints:
+      max_files_per_request: 10
+      max_total_size_chars: 100000
+      supported_languages: ["java", "javascript", "python", "yaml", "json"]
+
+# Quality and safety settings
+quality_settings:
+  validation:
+    require_tests_after_changes: true
+    run_quality_checks: true
+    backup_before_changes: true
+    
+  safety:
+    sandbox_mode: true
+    review_external_changes: true
+    rollback_on_failure: true
+    max_changes_per_session: 20
+    
+  logging:
+    log_external_requests: true
+    log_responses: true
+    log_file: "ai-integration/integration.log"
+    retention_days: 30
+
+# Performance settings
+performance:
+  cache_responses: true
+  cache_duration_hours: 24
+  max_concurrent_external_requests: 2
+  request_delay_ms: 100
+  
+# Error handling
+error_handling:
+  max_retries: 3
+  retry_delay_seconds: 5
+  fallback_strategies:
+    - agent: gemini
+      fallback: manual_review
+    - agent: aider  
+      fallback: gemini
+  notify_on_failure: true
