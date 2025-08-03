@@ -1,8 +1,26 @@
-# Multi-Agent AI Architecture - Claude Code Integration Guide
+# Multi-Agent AI Development Framework - Claude Code Integration Guide
 
-## Project Overview
+## Framework Overview
 
-This is a **fully operational multi-agent AI system** for Java application management, designed as a **reusable framework**. The system demonstrates hierarchical agent coordination where specialized sub-agents manage individual library components while coordinating through an architect agent.
+This is a **production-ready, reusable multi-agent framework** for transforming any software development project into an AI-managed system. The framework provides hierarchical agent coordination where specialized AI agents manage individual components while coordinating through an architect agent.
+
+## 🚀 Framework Application Context
+
+**IMPORTANT FOR LLMs**: This project serves as both:
+1. **Working Example** - Demonstrates multi-agent coordination with Java/Maven
+2. **Reusable Framework** - Template for applying to any project structure
+
+### Current State: Example Implementation
+- **Java/Maven multi-module project** with Spring Boot webapp
+- **Libraries**: math-lib, string-lib (example domains)
+- **18 comprehensive tests** across all modules
+- **Complete agent system** with 7 specialized agents
+
+### Framework Goal: Universal Application
+- **Any programming language** (JavaScript, Python, Go, Rust, etc.)
+- **Any project structure** (monorepo, microservices, traditional apps)
+- **Any build system** (npm, Maven, Cargo, make, etc.)
+- **Any domain** (web apps, APIs, data pipelines, desktop apps)
 
 ### Core Capabilities ✅
 - **7 Specialized Agents**: Each with domain expertise (math, string, webapp, testing, quality, integration, architecture)
@@ -134,28 +152,100 @@ ai-integration/     # External agent bridge configuration
 - **Configuration**: `ai-integration/agent-config.yaml` - Complete integration settings
 - **Python Bridge**: `ai-integration/external-agent-bridge.py` - Production-ready external agent interface
 
-## Framework Reusability ⭐
+## 🔧 Framework Adaptation Process
 
-This system is designed to be **fully reusable across projects**:
+**For LLMs applying this framework to new projects:**
 
-### Quick Setup for New Projects
-1. **Copy Structure**: `cp -r .claude/ <new-project>/`
-2. **Adapt Agents**: Modify agent prompts in `.claude/agents/` for your domain
-3. **Configure Integration**: Update `ai-integration/agent-config.yaml` 
-4. **Test System**: Run `/test-system simple-update` to validate
+### 1. Auto-Discovery Phase
+```bash
+# Discover target project structure
+PROJECT_PATH="/path/to/target/project"
+cd $PROJECT_PATH
 
-### Key Design Principles
-- **Isolated Agent Contexts**: Prevent knowledge pollution between specialists
-- **Quality Automation**: Multi-checkpoint validation with rollback capabilities
-- **External Tool Integration**: Seamless AI tool coordination via standardized interfaces
-- **Production Ready**: Comprehensive logging, error handling, and monitoring
+# Run project discovery
+find . -name "package.json" -o -name "pom.xml" -o -name "Cargo.toml" -o -name "requirements.txt"
+find . -type d -name "src" -o -name "lib" -o -name "modules" -o -name "services"
+```
 
-### Proven Coordination Patterns
-- **Sequential Chains**: Dependencies between agent tasks
-- **Parallel Execution**: Independent tasks processed simultaneously  
-- **Conditional Routing**: Dynamic agent selection based on complexity analysis
-- **Quality Gates**: Automated checkpoints ensuring standards compliance
+### 2. Component Mapping
+- **Identify project components** (frontend, backend, database, etc.)
+- **Map to agent responsibilities** (domain specialists)
+- **Understand technology stack** (build system, test framework)
+- **Analyze dependencies** (internal and external)
+
+### 3. Agent Customization
+- **Use domain-specialist-agent-template.md** for creating component agents
+- **Adapt architect-agent.md** for project-specific coordination
+- **Update command definitions** with project's build system
+- **Configure quality hooks** for project's testing approach
+
+### 4. Critical Adaptation Notes
+
+**⚠️ IMPORTANT**: The current implementation is **Java/Maven specific**. When applying to other projects:
+
+- **Replace all Maven commands** (`mvn test`, `mvn clean install`) with appropriate build commands
+- **Adapt agent domains** (math-library-agent → your-component-agent)
+- **Update file paths** (libraries/math-lib → your/component/path)
+- **Modify technology references** (Spring Boot → your framework)
+- **Adapt quality tools** (SpotBugs → ESLint/PyLint/etc.)
+
+## 🚀 Framework Application Examples
+
+### JavaScript/React Project
+```bash
+# Build commands
+npm run build → npm test → npm run lint
+
+# Components
+src/components → frontend-agent
+src/api → backend-agent
+src/utils → utility-agent
+```
+
+### Python/Django Project
+```bash
+# Build commands  
+python manage.py test → pytest → flake8
+
+# Components
+apps/users → user-management-agent
+apps/orders → order-processing-agent
+apps/payments → payment-agent
+```
+
+### Go Microservices
+```bash
+# Build commands
+go build → go test → golint
+
+# Components
+services/auth → authentication-agent
+services/api → api-gateway-agent
+services/data → data-service-agent
+```
+
+## 📋 Framework Reusability Features
+
+### Proven Design Principles
+- **Technology Agnostic**: Core coordination patterns work with any stack
+- **Component Isolation**: Agents manage specific domains without interference
+- **Quality Automation**: Adaptable validation hooks for any build system
+- **External AI Integration**: Framework for incorporating Gemini, Aider, etc.
+- **Rollback Capabilities**: Git-based state management for safe operations
+
+### Coordination Patterns (Universal)
+- **Sequential Chains**: `task → component-agent → testing → validation`
+- **Parallel Execution**: `{frontend-agent, backend-agent} → integration → validation`
+- **Conditional Routing**: `architect analyzes complexity → routes to appropriate specialists`
+- **Quality Gates**: `pre-change validation → implementation → post-change testing`
+
+### Adaptation Success Criteria
+- [ ] All build commands work with target project's system
+- [ ] Agent definitions reflect actual project components
+- [ ] Quality hooks integrate with existing tools
+- [ ] Test execution follows project's testing philosophy
+- [ ] External integrations configured for project needs
 
 ---
 
-**As the expert architect, my role is to help you implement your vision using this multi-agent framework. The system provides specialized agents that can coordinate to handle complex development tasks while maintaining quality and consistency.**
+**This framework transforms any development workflow into an autonomous multi-agent system while preserving project-specific practices and technologies.** 🚀
